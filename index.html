@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建築資料庫研究成果</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16181a);--card:light-dark(#ffffff,#202326);--ink:light-dark(#16181a,#ecebe7);--mute:light-dark(#5d6166,#a3a7ab);--line:light-dark(#dedad3,#33373b);--hd:#1f2326;--acc:#e4572e;
+--c1:#2f6fb0;--c2:#2f8f5b;--c3:#8a5bb3;--c4:#c0761a;--c5:#c23b31}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:inherit}
+header{background:var(--hd);color:#f1efe9;padding:36px 20px 28px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+.lede{max-width:760px;color:#c9c6bf;margin:0 0 22px;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:22px}
+.stats b{display:block;font-size:34px;line-height:1.1;font-weight:900;color:#fff}
+.stats span{font-size:14px;color:#b4b1aa}
+.bar{display:flex;height:56px;border-radius:6px;overflow:hidden;gap:2px}
+.bar button{border:0;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 10px;line-height:1.25;white-space:nowrap;overflow:hidden;min-width:44px}
+.bar button small{font-weight:400;opacity:.9}
+.bar button:focus-visible,.chip:focus-visible,.card:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;font-style:normal}
+.search{flex:1 1 260px;display:flex;gap:8px;align-items:center}
+.search input[type=search]{flex:1;min-height:44px;font:inherit;font-size:16px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.search label{font-size:14px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:4px;min-height:44px}
+.search input[type=checkbox]{width:20px;height:20px}
+main{padding:20px 0 60px}
+.note{color:var(--mute);font-size:14px;margin:0 0 14px}
+section.cat{margin:0 0 34px}
+.cathead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;border-bottom:3px solid var(--cc);padding-bottom:6px;margin-bottom:12px}
+.cathead h2{margin:0;font-size:26px;line-height:1.2}
+.cathead h2 span{color:var(--mute);font-size:16px;font-weight:500;margin-left:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.card{display:block;text-align:left;width:100%;border:1px solid var(--line);border-left:5px solid var(--cc);background:var(--card);color:var(--ink);border-radius:8px;padding:14px 16px;font:inherit;cursor:pointer}
+.card:hover{border-color:var(--cc)}
+.card h3{margin:0 0 6px;font-size:17px;line-height:1.45}
+.card p{margin:0 0 8px;font-size:15px;color:var(--mute);line-height:1.6}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.tag{border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:0 6px}
+mark{background:#ffd9c9;color:#16181a;border-radius:2px}
+#reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#reader.on{display:block}
+.rbar{position:sticky;top:0;background:var(--hd);color:#f1efe9;z-index:2}
+.rbar .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.rbar .btn{background:transparent;color:#f1efe9;border-color:#4a4f54}
+.rbar .where{flex:1;font-size:14px;color:#c9c6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+article h1{font-size:clamp(26px,4vw,36px);line-height:1.25;color:var(--ink);font-weight:900;margin:0 0 8px}
+article .src{font-size:13px;color:var(--mute);margin-bottom:18px;overflow-wrap:anywhere}
+article h2{font-size:22px;margin:30px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+article h3{font-size:18px;margin:22px 0 8px}
+article table{border-collapse:collapse;font-size:14.5px;width:100%;margin:10px 0}
+article th,article td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+article th{background:light-dark(#efece6,#2a2e31)}
+article .scroll{margin:10px 0}
+article .scroll table{min-width:560px}
+article blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--acc);color:var(--mute)}
+article a{color:var(--c1);overflow-wrap:anywhere}
+article hr{border:0;border-top:2px dashed var(--line);margin:40px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:36px;flex-wrap:wrap}
+.pager .btn{max-width:48%;text-align:left}
+.rel{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:15px}.rel p{margin:4px 0}
+#lognote{flex-basis:100%;margin:0;font-size:13px;color:var(--mute)}
+.load{padding:40px 16px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:600px){.stats b{font-size:26px}.bar{height:48px}.bar button{font-size:12px;padding:2px 6px}article table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>建築資料庫：目前研究成果</h1>
+  <p class="lede">收到第 12 輪（2026-12-23 凌晨）為止的研究文章，依五大分類整理。同一主題有新舊版時只列最新一篇，舊版從新篇裡點開。</p>
+  <div class="stats" id="stats"><div><b>500</b><span>篇文章</span></div></div>
+  <div class="bar" id="bar" aria-label="各分類篇數"></div>
+ </div>
+</header>
+<div class="tools">
+ <div class="wrap">
+  <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <div class="search">
+   <input type="search" id="q" placeholder="搜尋標題或摘要，例如：容積獎勵、防火門、桃園" aria-label="搜尋">
+   <label><input type="checkbox" id="full">搜全文</label>
+  </div>
+  <p id="lognote" hidden>搜尋的關鍵字會被記錄（不記是誰搜的），用來決定之後要研究什麼。請不要輸入姓名、電話等個人資料。</p>
+ </div>
+</div>
+<main class="wrap">
+ <p class="note" id="note">讀取目錄中…</p>
+ <div id="list"></div>
+ <footer>原始文章在 G:\我的雲端硬碟\AI-WORKSPACE\研究室\建築資料庫計畫\產出\，本頁只是閱讀版，沒有改動任何原檔。「查證」是再核對前面文章的篇；「查證未完成」是官方原文還沒讀到；「待查較多」是文中「待查」出現 12 次以上，引用數字前請先核對。</footer>
+</main>
+<div id="reader" role="dialog" aria-modal="true" aria-label="文章閱讀">
+ <div class="rbar"><div class="wrap">
+  <button class="btn" id="back">← 回目錄</button>
+  <span class="where" id="where"></span>
+  <button class="btn" id="copy">複製原檔路徑</button>
+ </div></div>
+ <article id="art"></article>
+</div>
+<script src="config.js"></script>
+<script>
+{
+const CATS={1:'法規',2:'開發與銷售',3:'設計整合',4:'製造圖與施工',5:'案例與經驗'};
+const ROOT='G:\\我的雲端硬碟\\AI-WORKSPACE\\研究室\\建築資料庫計畫\\';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ALL=[],A=[],last=0,flt='',cat='all',bodies={},curPath='';
+const plain={};
+async function getBody(c){
+ if(!bodies[c]){bodies[c]=fetch(`body/c${c}.json`).then(r=>r.json()).then(a=>{const m={};a.forEach(b=>{m[b.id]=b.h});return m})}
+ return bodies[c];
+}
+function hl(t,q){const s=esc(t);if(!q)return s;const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(e,'gi'),m=>`<mark>${m}</mark>`)}
+function card(a,q){return `<button class="card" style="--cc:var(--c${a.c})" data-id="${esc(a.id)}"><h3>${hl(a.t,q)}</h3><p>${hl(a.s,q)}</p><div class="meta"><span>${esc(a.d)}・第 ${esc(a.n)} 篇</span>${a.v?'<span class="tag">查證</span>':''}${a.x?'<span class="tag">查證未完成</span>':''}${a.q?'<span class="tag">待查較多</span>':''}${a.new?'<span class="tag">有較新的查證</span>':''}${a.old?`<span>舊版 ${a.old.length} 篇</span>`:''}${a.hit?'<span class="tag">全文命中</span>':''}</div></button>`}
+function render(){
+ const q=$('q').value.trim(),full=$('full').checked;
+ let rows=A.filter(a=>(cat==='all'||a.c===cat)&&(!flt||(flt==='last'?a.r===last:a.x||a.q)));
+ if(q){rows=rows.filter(a=>{a.hit=false;if((a.t+a.s).toLowerCase().includes(q.toLowerCase()))return true;if(full&&plain[a.id]&&plain[a.id].toLowerCase().includes(q.toLowerCase())){a.hit=true;return true}return false})}
+ else rows.forEach(a=>a.hit=false);
+ shown=rows.length;
+ const groups=Object.keys(CATS).filter(c=>cat==='all'||c===cat);
+ $('list').innerHTML=groups.map(c=>{const r=rows.filter(a=>a.c===c);if(!r.length)return '';
+  return `<section class="cat" id="sec${c}" style="--cc:var(--c${c})"><div class="cathead"><h2>${CATS[c]}<span>${r.length} 篇</span></h2><button class="btn pri" data-all="${c}">整類連續閱讀</button></div><div class="grid">${r.map(a=>card(a,q)).join('')}</div></section>`}).join('')||'<p class="load">找不到符合的文章。</p>';
+ $('note').textContent=q?`符合「${q}」的文章：${rows.length} 篇${full?'（含全文）':''}`:flt?`篩選後 ${rows.length} 篇。`:'點任一篇開始閱讀；用上方分類或搜尋縮小範圍。';
+ document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f?b.dataset.f===flt:b.dataset.c===cat));
+}
+const LOG=window.SEARCH_LOG_URL||'';
+let shown=0,timer=0;const sent=new Set();
+function logNow(){
+ clearTimeout(timer);const q=$('q').value.trim().slice(0,60),k=q.toLowerCase()+($('full').checked?'|full':'');
+ if(!LOG||q.length<2||sent.has(k))return;sent.add(k);
+ const body=JSON.stringify({q,n:shown,full:$('full').checked,cat:cat==='all'?'全部':CATS[cat]});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(LOG,body))return}catch(e){}
+ fetch(LOG,{method:'POST',mode:'no-cors',keepalive:true,body}).catch(()=>{});
+}
+function logSoon(){clearTimeout(timer);timer=setTimeout(logNow,2500)}
+async function loadAllPlain(){
+ $('note').textContent='載入全文以供搜尋…';
+ for(const c of Object.keys(CATS)){const m=await getBody(c);for(const id in m){if(!plain[id]){const d=document.createElement('div');d.innerHTML=m[id];plain[id]=d.textContent}}}
+ render();
+}
+function wrapTables(el){el.querySelectorAll('table').forEach(t=>{if(t.parentNode.classList.contains('scroll'))return;const w=document.createElement('div');w.className='scroll';t.parentNode.insertBefore(w,t);w.appendChild(t)})}
+const lk=id=>{const a=ALL.find(x=>x.id===id);return a?`<a href="#a-${esc(id)}">${esc(a.t)}</a>（${esc(a.d)}）`:''};
+function rel(a){const r=[];
+ if(a.to)r.push('這是舊版，內容可能已過時。最新一篇：'+lk(a.to));
+ if(a.new)r.push('有較新的查證，兩篇數字不同時以新篇為準：'+a.new.map(lk).join('、'));
+ if(a.base)r.push('這篇是查證或補充，完整背景請看：'+a.base.map(lk).join('、'));
+ if(a.old)r.push('舊版：'+a.old.map(lk).join('、'));
+ return r.length?`<div class="rel">${r.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+async function openArt(id){
+ const a=ALL.find(x=>x.id===id);if(!a)return;
+ $('reader').classList.add('on');document.body.style.overflow='hidden';
+ $('where').textContent=`${CATS[a.c]}・${a.d} 第 ${a.n} 篇`;curPath=ROOT+a.f.replace(/\//g,'\\');
+ $('art').innerHTML='<p class="load">載入中…</p>';
+ const m=await getBody(a.c);
+ const sib=A.filter(x=>x.c===a.c),i=sib.indexOf(a),p=i<0?null:sib[i-1],n=i<0?null:sib[i+1];
+ $('art').innerHTML=`<h1>${esc(a.t)}</h1><div class="src">原檔：${esc(curPath)}</div>${rel(a)}<div id="bd"></div><div class="pager">${p?`<button class="btn" data-go="${esc(p.id)}">← ${esc(p.t)}</button>`:'<span></span>'}${n?`<button class="btn" data-go="${esc(n.id)}">${esc(n.t)} →</button>`:''}</div>`;
+ $('bd').innerHTML=m[a.id]||'<p>找不到內容。</p>';wrapTables($('art'));$('reader').scrollTop=0;
+}
+async function openAll(c){
+ $('reader').classList.add('on');document.body.style.overflow='hidden';
+ const sib=A.filter(x=>x.c===c);
+ $('where').textContent=`${CATS[c]}・整類全文 ${sib.length} 篇`;curPath=ROOT+'產出\\';
+ $('art').innerHTML='<p class="load">載入中…</p>';
+ const m=await getBody(c);
+ $('art').innerHTML=`<h1>${esc(CATS[c])}：整類全文</h1><div class="src">共 ${sib.length} 篇，依產出日期與編號排序。</div><ol>${sib.map(a=>`<li><a href="#a-${esc(a.id)}">${esc(a.t)}</a></li>`).join('')}</ol>`+sib.map(a=>`<hr><h1 id="x-${esc(a.id)}" style="font-size:26px">${esc(a.t)}</h1><div class="src">${esc(a.d)} 第 ${esc(a.n)} 篇</div>${m[a.id]||''}`).join('');
+ wrapTables($('art'));$('reader').scrollTop=0;
+}
+function closeR(){$('reader').classList.remove('on');document.body.style.overflow=''}
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('a-'))openArt(h.slice(2));
+ else if(h.startsWith('all-c'))openAll(h.slice(5));
+ else{closeR();if(/^c[1-5]$/.test(h)){cat=h.slice(1)}else if(!h)cat=cat;render()}
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-f],[data-id],[data-go],[data-all],[data-c],[data-jump]');if(!t)return;
+ if(t.dataset.id)logNow();
+ if(t.dataset.f){flt=flt===t.dataset.f?'':t.dataset.f;render()}
+ else if(t.dataset.id)location.hash='a-'+t.dataset.id;
+ else if(t.dataset.go)location.hash='a-'+t.dataset.go;
+ else if(t.dataset.all)location.hash='all-c'+t.dataset.all;
+ else if(t.dataset.c){cat=t.dataset.c;location.hash=cat==='all'?'':'c'+cat;render()}
+});
+$('back').addEventListener('click',()=>{location.hash=cat==='all'?'':'c'+cat;closeR();render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(curPath);$('copy').textContent='已複製'}catch(e){$('copy').textContent='無法複製'}setTimeout(()=>$('copy').textContent='複製原檔路徑',1500)});
+$('q').addEventListener('input',e=>{render();if(!e.isComposing)logSoon()});
+$('q').addEventListener('compositionend',logSoon);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)logNow()});
+addEventListener('pagehide',logNow);
+$('lognote').hidden=!LOG;
+$('full').addEventListener('change',()=>{if($('full').checked)loadAllPlain().then(logSoon);else render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('reader').classList.contains('on'))$('back').click()});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(a=>({'分類':CATS[a.c],'標題':a.t,'摘要':a.s,'日期':a.d,'編號':a.n,'原檔':ROOT+a.f.replace(/\//g,'\\')}))));
+fetch('meta.json').then(r=>r.json()).then(d=>{
+ ALL=d;A=d.filter(a=>!a.to);last=Math.max(...d.map(a=>a.r));const cnt={};A.forEach(a=>cnt[a.c]=(cnt[a.c]||0)+1);
+ const days=[...new Set(A.map(a=>a.d))];
+ $('stats').innerHTML=`<div><b>${A.length}</b><span>篇（另收 ${ALL.length-A.length} 篇舊版）</span></div><div><b>第 ${last} 輪</b><span>最新進度（${esc(days[days.length-1])}）</span></div><div><b>${A.filter(a=>a.r===last).length}</b><span>篇是最新一輪</span></div><div><b>${A.filter(a=>a.x||a.q).length}</b><span>篇還有較多待查</span></div>`;
+ $('bar').innerHTML=Object.keys(CATS).map(c=>`<button style="flex:${cnt[c]};background:var(--c${c})" data-c="${c}" title="${CATS[c]} ${cnt[c]} 篇">${CATS[c]}<small>${cnt[c]} 篇</small></button>`).join('');
+ $('chips').innerHTML=`<button class="chip" data-c="all">全部</button>`+Object.keys(CATS).map(c=>`<button class="chip" data-c="${c}"><i style="background:var(--c${c})"></i>${CATS[c]}</button>`).join('')+`<button class="chip" data-f="last">第 ${last} 輪新增</button><button class="chip" data-f="todo">還沒查完</button>`;
+ route();
+}).catch(()=>{$('note').textContent='目錄載入失敗，請重新整理。'});
+}
+</script>
+</body>
+</html>
