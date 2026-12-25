@@ -85,8 +85,8 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <header>
  <div class="wrap">
   <h1>建築資料庫：目前研究成果</h1>
-  <p class="lede">收到第 17 輪（2026-12-24）為止的研究文章，依五大分類整理。同一主題有新舊版時只列最新一篇，舊版從新篇裡點開。</p>
-  <div class="stats" id="stats"><div><b>730</b><span>篇文章</span></div></div>
+  <p class="lede">收到第 22 輪（2026-12-25）為止的研究文章，依五大分類整理。同一主題有新舊版時只列最新一篇，舊版從新篇裡點開。</p>
+  <div class="stats" id="stats"><div><b>1048</b><span>篇文章</span></div></div>
   <div class="bar" id="bar" aria-label="各分類篇數"></div>
  </div>
 </header>
@@ -161,6 +161,7 @@ function rel(a){const r=[];
  if(a.to)r.push('這是舊版，內容可能已過時。最新一篇：'+lk(a.to));
  if(a.new)r.push('有較新的查證，兩篇數字不同時以新篇為準：'+a.new.map(lk).join('、'));
  if(a.base)r.push('這篇是查證或補充，完整背景請看：'+a.base.map(lk).join('、'));
+ if(a.rel)r.push('相關文章：'+a.rel.map(lk).join('、'));
  if(a.old)r.push('舊版：'+a.old.map(lk).join('、'));
  return r.length?`<div class="rel">${r.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
 async function openArt(id){
