@@ -94,7 +94,7 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
  <div class="wrap">
   <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
   <div class="search">
-   <input type="search" id="q" placeholder="搜尋標題或摘要，例如：容積獎勵、防火門、桃園" aria-label="搜尋">
+   <input type="search" id="q" placeholder="搜尋，例：桃園 綠化" aria-label="搜尋">
    <label><input type="checkbox" id="full">搜全文</label>
   </div>
   <p id="lognote" hidden>搜尋的關鍵字會被記錄（不記是誰搜的），用來決定之後要研究什麼。請不要輸入姓名、電話等個人資料。</p>
@@ -126,18 +126,24 @@ async function getBody(c){
  if(!bodies[c]){bodies[c]=fetch(`body/c${c}.json`).then(r=>r.json()).then(a=>{const m={};a.forEach(b=>{m[b.id]=b.h});return m})}
  return bodies[c];
 }
-function hl(t,q){const s=esc(t);if(!q)return s;const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(e,'gi'),m=>`<mark>${m}</mark>`)}
+const norm=s=>s.toLowerCase().replace(/臺/g,'台');
+const words=q=>[...new Set(norm(q).split(/\s+/).filter(Boolean))];
+function hl(t,q){const w=words(q);if(!w.length)return esc(t);
+ const re=new RegExp('('+w.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/台/g,'[台臺]')).join('|')+')','gi');
+ return t.split(re).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join('')}
 function card(a,q){return `<button class="card" style="--cc:var(--c${a.c})" data-id="${esc(a.id)}"><h3>${hl(a.t,q)}</h3><p>${hl(a.s,q)}</p><div class="meta"><span>${esc(a.d)}・第 ${esc(a.n)} 篇</span>${a.v?'<span class="tag">查證</span>':''}${a.x?'<span class="tag">查證未完成</span>':''}${a.q?'<span class="tag">待查較多</span>':''}${a.new?'<span class="tag">有較新的查證</span>':''}${a.old?`<span>舊版 ${a.old.length} 篇</span>`:''}${a.hit?'<span class="tag">全文命中</span>':''}</div></button>`}
 function render(){
  const q=$('q').value.trim(),full=$('full').checked;
  let rows=A.filter(a=>(cat==='all'||a.c===cat)&&(!flt||(flt==='last'?a.r===last:a.x||a.q)));
- if(q){rows=rows.filter(a=>{a.hit=false;if((a.t+a.s).toLowerCase().includes(q.toLowerCase()))return true;if(full&&plain[a.id]&&plain[a.id].toLowerCase().includes(q.toLowerCase())){a.hit=true;return true}return false})}
+ const ws=words(q);
+ if(ws.length)rows=rows.filter(a=>{a.hit=false;const s=norm(a.t+' '+a.s);if(ws.every(w=>s.includes(w)))return true;
+  if(!full||!plain[a.id])return false;const p=s+' '+norm(plain[a.id]);return a.hit=ws.every(w=>p.includes(w))});
  else rows.forEach(a=>a.hit=false);
  shown=rows.length;
  const groups=Object.keys(CATS).filter(c=>cat==='all'||c===cat);
  $('list').innerHTML=groups.map(c=>{const r=rows.filter(a=>a.c===c);if(!r.length)return '';
   return `<section class="cat" id="sec${c}" style="--cc:var(--c${c})"><div class="cathead"><h2>${CATS[c]}<span>${r.length} 篇</span></h2><button class="btn pri" data-all="${c}">整類連續閱讀</button></div><div class="grid">${r.map(a=>card(a,q)).join('')}</div></section>`}).join('')||'<p class="load">找不到符合的文章。</p>';
- $('note').textContent=q?`符合「${q}」的文章：${rows.length} 篇${full?'（含全文）':''}`:flt?`篩選後 ${rows.length} 篇。`:'點任一篇開始閱讀；用上方分類或搜尋縮小範圍。';
+ $('note').textContent=q?`${ws.length>1?`同時符合「${ws.join('」「')}」`:`符合「${q}」`}的文章：${rows.length} 篇${full?'（含全文）':''}`:flt?`篩選後 ${rows.length} 篇。`:'點任一篇開始閱讀；用上方分類或搜尋縮小範圍。';
  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f?b.dataset.f===flt:b.dataset.c===cat));
 }
 const LOG=window.SEARCH_LOG_URL||'';
